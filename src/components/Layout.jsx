@@ -1,15 +1,9 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Nav from "./Nav";
-import Footer from "./Footer";
 
 export default function Layout({ children }) {
   const { pathname, hash } = useLocation();
-  const footerLabel =
-    pathname.startsWith("/blog/") || pathname.startsWith("/case-studies/")
-      ? "Product Engineer"
-      : "Product Engineer";
-
   useEffect(() => {
     const els = document.querySelectorAll(".reveal");
     if (!("IntersectionObserver" in window)) {
@@ -45,7 +39,6 @@ export default function Layout({ children }) {
     <>
       <Nav />
       <main id="top">{children}</main>
-      <Footer label={footerLabel} />
     </>
   );
 }

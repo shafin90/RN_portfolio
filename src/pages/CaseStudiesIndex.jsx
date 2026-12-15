@@ -8,20 +8,19 @@ export default function CaseStudiesIndex() {
         <div className="page-head">
           <p className="eyebrow">Selected product work</p>
           <h1>Case studies from the product engineering side.</h1>
-          <p className="lede">Each project starts with a product constraint: money must reconcile, a seat must belong to one passenger, or a user must still make progress without a reliable network. Here is how I approached the system behind the experience.</p>
+          <p className="lede">A selection of products I helped build and improve, from customer-facing apps to the operational workflows behind them.</p>
         </div>
-        <div className="case-grid">
+        <ul className="post-list product-list">
           {products.map((p) => (
-            <article className="case-card" key={p.slug}>
+            <li key={p.slug}>
               <Link to={`/products/${p.slug}`}>
-                <p className="eyebrow">{p.company}</p>
+                <time>{p.company} · Product case study</time>
                 <h2>{p.title}</h2>
                 <p>{p.desc}</p>
-                <span className="case-card-link">Read case study →</span>
               </Link>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
