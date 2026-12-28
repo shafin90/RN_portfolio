@@ -110,7 +110,7 @@ export default function Home() {
       <section className="home-work" id="selected-work">
         <div className="wrap">
           <div className="home-section-top">
-            <div><p className="eyebrow">Selected work</p><h2>Systems built around real product constraints.</h2></div>
+            <div><p className="eyebrow">Selected work</p><h2>Built for real work.</h2></div>
             <Link to="/products" className="home-text-link">All product case studies <ArrowIcon direction="northeast" /></Link>
           </div>
           <div className="home-case-grid">
