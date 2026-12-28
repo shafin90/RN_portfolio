@@ -37,7 +37,7 @@ const featuredProducts = [
   {
     slug: "srkan",
     company: "SRKAN",
-    stage: "Delivered",
+    stage: "Live",
     title: "A devotional app for daily practice",
     summary: "Mobile and admin tools for Shabad Jaap, audio, schedules, streams, and donations.",
     decisions: [
