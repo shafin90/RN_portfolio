@@ -90,7 +90,7 @@ export default function Home() {
         <div className="wrap home-hero-grid">
           <div className="home-hero-copy">
             <p className="eyebrow">Product engineer · Founders &amp; small teams</p>
-            <h1>I build secure products that scale efficiently.</h1>
+            <h1>I build secure products that scale efficiently</h1>
             <p className="home-hero-lede">I turn business priorities and user behavior into product decisions. From architecture through production, I build security in, optimize operating costs as products grow, and measure outcomes against adoption and profitability.</p>
             <div className="home-hero-actions">
               <Link className="btn btn-primary" to="/contact">Talk about your product <ArrowIcon /></Link>
@@ -136,7 +136,7 @@ export default function Home() {
       <section className="home-proof">
         <div className="wrap">
           <div className="home-section-top">
-            <div><p className="eyebrow">Recommendations</p><h2>Good work is a team effort.</h2></div>
+            <div><p className="eyebrow">Recommendations</p><h2>Systems built around real product constraints</h2></div>
             <a className="upwork-badge" href="https://www.upwork.com/freelancers/~0162ee796651f12a34" target="_blank" rel="noreferrer"><span className="upwork-mark">U</span><span><strong>Top Rated</strong><small>Upwork freelancer</small></span><ArrowIcon direction="northeast" /></a>
           </div>
           <div className="home-recommendation-grid">
