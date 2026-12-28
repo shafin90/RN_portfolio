@@ -45,7 +45,8 @@ const featuredProducts = [
 const recommendations = [
   {
     name: "Zach Petty",
-    role: "Senior colleague at Legato Networks",
+    role: "Founder · Legato Networks",
+    context: "Senior colleague · Worked together Jul 2025–Mar 2026",
     image: "/zach-petty.jpg",
     url: "https://www.linkedin.com/in/zach-petty-786224187/",
     date: "Apr 2, 2026",
@@ -53,7 +54,8 @@ const recommendations = [
   },
   {
     name: "Dmitry Dergunov",
-    role: "Direct manager at Legato Networks",
+    role: "CTO · Legato Networks",
+    context: "Direct manager · Worked together Jul 2025–Mar 2026",
     image: "/dmitry-dergunov.jpg",
     url: "https://www.linkedin.com/in/dmitry-d-5a21161b6/",
     date: "Mar 28, 2026",
@@ -61,7 +63,8 @@ const recommendations = [
   },
   {
     name: "Chakri Muthyala",
-    role: "Direct manager and mentor",
+    role: "Founder · Govihari",
+    context: "Direct manager & mentor · Worked together Jul 2024–Oct 2025",
     image: null,
     url: "https://www.linkedin.com/in/chakri-cv/",
     date: "Oct 1, 2025",
@@ -69,7 +72,8 @@ const recommendations = [
   },
   {
     name: "Amitoj Singh",
-    role: "SRKAN project collaborator",
+    role: "SRKAN",
+    context: "Project collaborator · Worked together Apr–Jul 2026",
     image: "/amitoj-singh.jpg",
     url: "https://www.linkedin.com/in/singh-amitoj/",
     date: "LinkedIn recommendation",
@@ -145,7 +149,7 @@ export default function Home() {
                 <p>“{item.quote}”</p>
                 <footer>
                   {item.image ? <img src={item.image} alt="" loading="lazy" /> : <span className="recommendation-avatar" aria-hidden="true">CM</span>}
-                  <span className="home-recommendation-byline"><a href={item.url} target="_blank" rel="noreferrer">{item.name}<ArrowIcon direction="northeast" /></a><small>{item.role}</small></span>
+                  <span className="home-recommendation-byline"><a href={item.url} target="_blank" rel="noreferrer">{item.name}<ArrowIcon direction="northeast" /></a><small>{item.role}</small><small>{item.context}</small></span>
                 </footer>
                 <time className="home-recommendation-date">{item.date}</time>
               </blockquote>
