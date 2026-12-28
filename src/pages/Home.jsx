@@ -90,7 +90,7 @@ export default function Home() {
         <div className="wrap home-hero-grid">
           <div className="home-hero-copy">
             <p className="eyebrow">Product engineer · Founders &amp; small teams</p>
-            <h1>I build secure products that scale efficiently</h1>
+            <h1>I build secure products that scale</h1>
             <p className="home-hero-lede">I turn business priorities and user behavior into product decisions. From architecture through production, I build security in, optimize operating costs as products grow, and measure outcomes against adoption and profitability.</p>
             <div className="home-hero-actions">
               <Link className="btn btn-primary" to="/contact">Talk about your product <ArrowIcon /></Link>
