@@ -14,30 +14,36 @@ const featuredProducts = [
     slug: "jetexpress",
     company: "JetExpress",
     stage: "Live",
-    title: "Coordinate passenger and parcel operations.",
-    problem: "Passenger bookings and parcel delivery share routes, fleet, and staff, but need distinct workflows.",
-    outcome: "One operating view built around shared trips and fleet, with separate passenger and shipment journeys.",
-    decision: "Keep booking and shipment rules distinct, then connect them through shared trip resources.",
+    title: "Passenger trips and parcel delivery",
+    summary: "A transport platform for booking seats and moving parcels across shared routes.",
+    decisions: [
+      "Keep ticket bookings and parcel shipments separate, while sharing trips and vehicles.",
+      "Verify payment, tenant access, and seat capacity on the server before confirming bookings.",
+    ],
     tags: ["Bookings", "Operations"],
   },
   {
     slug: "govihari",
     company: "Govihari",
     stage: "Delivered",
-    title: "Keep boat tickets trustworthy at the dock.",
-    problem: "Seat availability, payment confirmation, and boarding must agree—even for guests on weak networks.",
-    outcome: "A guest journey from seat selection and verified payment to a ticket operators can validate.",
-    decision: "Use expiring holds and server-verified payment before issuing tickets.",
+    title: "Boat tickets on the Godavari",
+    summary: "A mobile app for choosing a boat, paying for seats, and getting a boarding ticket.",
+    decisions: [
+      "Let travelers book as guests and retrieve tickets with a phone number and booking reference.",
+      "Recalculate fares and verify captured payment on the server before confirming a booking.",
+    ],
     tags: ["Payments", "Booking"],
   },
   {
     slug: "srkan",
     company: "SRKAN",
     stage: "Delivered",
-    title: "Keep daily practice available offline.",
-    problem: "People need reading, audio, and reminders to keep working when their connection drops.",
-    outcome: "An offline-first devotional app with downloaded content, local reminders, and donation flows.",
-    decision: "Keep essential reading and audio available on-device, then sync around the connection.",
+    title: "A devotional app for daily practice",
+    summary: "Mobile and admin tools for Shabad Jaap, audio, schedules, streams, and donations.",
+    decisions: [
+      "Keep downloaded scripture and audio available offline, with reminders scheduled on-device.",
+      "Separate provider-confirmed donations from receipt uploads that need admin review.",
+    ],
     tags: ["Offline", "Mobile"],
   },
 ];
@@ -82,7 +88,7 @@ const recommendations = [
 ];
 
 export const products = [
-  ...featuredProducts.map((product) => ({ ...product, desc: product.problem, label: product.company, image: null })),
+  ...featuredProducts.map((product) => ({ ...product, desc: product.summary, label: product.company, image: null })),
   { slug: "legato", company: "Legato Networks", title: "Help musicians find the right people nearby.", desc: "Discovery, social connections, groups, and chat for musicians.", label: "Legato Networks", image: null, tags: ["Discovery", "Realtime"] },
   { slug: "kavoogo", company: "KavooGo", title: "Campaigns, rewards, and payout accounting", desc: "An ongoing mobility product centered on campaign activity, reward accounting, and payment flows.", label: "KavooGo", image: null, tags: ["Campaigns", "Payouts"] },
 ];
@@ -124,13 +130,15 @@ export default function Home() {
                 <div className="home-case-summary">
                   <p className="eyebrow">{product.company}</p>
                   <h3>{product.title}</h3>
-                  <p className="home-case-problem">{product.problem}</p>
+                  <p className="home-case-problem">{product.summary}</p>
                 </div>
                 <div className="home-case-info">
-                  <div className="home-case-outcome"><span>What changed</span><p>{product.outcome}</p></div>
-                  <div className="home-case-decision"><span>Key decision</span><p>{product.decision}</p></div>
+                  <div className="home-case-decision">
+                    <span>Key decisions</span>
+                    <ul>{product.decisions.map((decision) => <li key={decision}>{decision}</li>)}</ul>
+                  </div>
                 </div>
-                <Link className="home-case-link" to={`/products/${product.slug}`}>Read the case study <ArrowIcon /></Link>
+                <Link className="home-case-link" to={"/products/" + product.slug}>Read the case study <ArrowIcon /></Link>
               </article>
             ))}
           </div>
@@ -161,4 +169,3 @@ export default function Home() {
     </>
   );
 }
-
