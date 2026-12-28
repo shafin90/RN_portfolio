@@ -444,7 +444,7 @@ section { padding: 120px 0; scroll-margin-top: 80px; }
 .home-case-problem { font-size: 14px; line-height: 1.7; }
 .home-case-decision { margin-top: 22px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .home-case-decision span { display: block; margin-bottom: 5px; color: var(--faint); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.home-case-decision p { color: var(--text); font-size: 13px; line-height: 1.65; }
+.home-case-decision p { color: var(--text); font-size: 13px; line-height: 1.65; } .home-case-decision ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; } .home-case-decision li { position: relative; padding-left: 14px; color: var(--text); font-size: 13px; line-height: 1.65; } .home-case-decision li::before { position: absolute; top: .65em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); content: ""; }
 .home-case-card .product-tags { margin-top: 15px; }
 .home-case-card .tag { background: var(--stone); }
 .home-case-link { display: flex; justify-content: space-between; margin-top: auto; padding-top: 26px; color: var(--text); font-size: 13px; font-weight: 700; }
@@ -571,7 +571,7 @@ section { padding: 120px 0; scroll-margin-top: 80px; }
 .home-case-problem { min-height: 6.8em; font-size: 14px; }
 .home-case-outcome { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
 .home-case-outcome span, .home-case-decision span { display: block; margin-bottom: 6px; color: var(--faint); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.home-case-outcome p, .home-case-decision p { color: var(--text); font-size: 13px; line-height: 1.65; }
+.home-case-outcome p, .home-case-decision p { color: var(--text); font-size: 13px; line-height: 1.65; } .home-case-decision ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; } .home-case-decision li { position: relative; padding-left: 14px; color: var(--text); font-size: 13px; line-height: 1.65; } .home-case-decision li::before { position: absolute; top: .65em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); content: ""; }
 .home-case-decision { margin-top: 16px; padding: 16px 0 0; border-bottom: 0; }
 .home-case-link { border-top: 1px solid var(--line); }
 .home-approach { padding: clamp(80px, 10vw, 128px) 0; }
