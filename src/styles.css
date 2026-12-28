@@ -773,6 +773,14 @@ h3 { font-weight: 650; }
 .case-story-prose p:first-child { color: var(--text); font-size: 18px; }
 .case-story-prose p + p { margin-top: 1.55em; }
 .case-story-prose strong { color: var(--text); font-weight: 650; }
+.case-story-sections { max-width: 54rem; margin-top: 56px; }
+.case-story-section { padding: 28px 0 32px; border-top: 1px solid var(--line); }
+.case-story-section h2 { margin: 0 0 12px; color: var(--text); font-size: clamp(21px, 2.4vw, 26px); line-height: 1.35; letter-spacing: -.02em; }
+.case-story-section-intro { max-width: 48rem; margin: 0 0 18px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+.case-story-section ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.case-story-section li { position: relative; padding-left: 21px; color: var(--muted); font-size: 16px; line-height: 1.78; }
+.case-story-section li::before { position: absolute; top: .72em; left: 1px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); content: ""; }
+.case-story-section li strong { color: var(--text); font-weight: 650; }
 .case-product-resources { max-width: 46rem; margin-top: 76px; padding-top: 28px; border-top: 1px solid var(--line); }
 .case-product-resources > .eyebrow { margin-bottom: 18px; color: var(--faint); font-size: 11px; letter-spacing: .1em; }
 .case-product-link-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 0; }
@@ -791,6 +799,11 @@ h3 { font-weight: 650; }
   .case-story-lede { font-size: 16px; line-height: 1.8; }
   .case-story-prose { margin-top: 40px; }
   .case-story-prose p, .case-story-prose p:first-child { font-size: 16px; line-height: 1.82; }
+  .case-story-sections { margin-top: 40px; }
+  .case-story-section { padding: 22px 0 26px; }
+  .case-story-section h2 { font-size: 21px; }
+  .case-story-section-intro, .case-story-section li { font-size: 15px; line-height: 1.78; }
+  .case-story-section ul { gap: 10px; }
   .case-product-resources { margin-top: 56px; }
   .case-product-link-cards { grid-template-columns: 1fr; gap: 10px; }
   .case-product-link-cards a { min-height: 0; }

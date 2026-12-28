@@ -72,9 +72,25 @@ export default function CaseStudy() {
           <p className="lede case-study-lede">{item.excerpt}</p>
         </header>
 
-        <div className="case-story-prose">
-          {story.map((paragraph, index) => <p key={index}><RichText text={paragraph} /></p>)}
-        </div>
+        {item.storySections?.length ? (
+          <div className="case-story-sections">
+            {item.storySections.map((section) => (
+              <section className="case-story-section" key={section.title}>
+                <h2>{section.title}</h2>
+                {section.intro && <p className="case-story-section-intro"><RichText text={section.intro} /></p>}
+                <ul>
+                  {section.bullets.map((bullet, index) => (
+                    <li key={index}><RichText text={bullet} /></li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <div className="case-story-prose">
+            {story.map((paragraph, index) => <p key={index}><RichText text={paragraph} /></p>)}
+          </div>
+        )}
 
         {item.productLinks?.length > 0 && (
           <section className="case-product-resources" aria-label="Product links">
