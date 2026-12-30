@@ -107,7 +107,7 @@ export default function CaseStudy() {
           </section>
         )}
 
-        <p className="case-story-back"><Link to="/products">← All product case studies</Link></p>
+        <p className="case-story-back"><Link to="/products">← All work</Link></p>
       </div>
     </article>
   );

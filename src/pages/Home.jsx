@@ -14,7 +14,7 @@ const featuredProducts = [
     slug: "jetexpress",
     company: "JetExpress",
     stage: "Live",
-    title: "Passenger trips and parcel delivery",
+    title: "Bus booking and parcel delivery",
     summary: "A transport platform for booking seats and moving parcels across shared routes.",
     decisions: [
       "Keep ticket bookings and parcel shipments separate, while sharing trips and vehicles.",
@@ -26,7 +26,7 @@ const featuredProducts = [
     slug: "govihari",
     company: "Govihari",
     stage: "Delivered",
-    title: "Boat tickets on the Godavari",
+    title: "River-boat booking and boarding tickets",
     summary: "A mobile app for choosing a boat, paying for seats, and getting a boarding ticket.",
     decisions: [
       "Let travelers book as guests and retrieve tickets with a phone number and booking reference.",
@@ -38,7 +38,7 @@ const featuredProducts = [
     slug: "srkan",
     company: "SRKAN",
     stage: "Live",
-    title: "A devotional app for daily practice",
+    title: "Devotional reading, audio, and donations",
     summary: "Mobile and admin tools for Shabad Jaap, audio, schedules, streams, and donations.",
     decisions: [
       "Keep downloaded scripture and audio available offline, with reminders scheduled on-device.",
@@ -89,8 +89,8 @@ const recommendations = [
 
 export const products = [
   ...featuredProducts.map((product) => ({ ...product, desc: product.summary, label: product.company, image: null })),
-  { slug: "legato", company: "Legato Networks", title: "Musician discovery and messaging", desc: "Discovery, social connections, groups, and chat for musicians.", label: "Legato Networks", image: null, tags: ["Discovery", "Realtime"] },
-  { slug: "kavoogo", company: "KavooGo", title: "Campaigns, rewards, and payout accounting", desc: "An ongoing mobility product centered on campaign activity, reward accounting, and payment flows.", label: "KavooGo", image: null, tags: ["Campaigns", "Payouts"] },
+  { slug: "legato", company: "Legato Networks", title: "Musician discovery, groups, and chat", desc: "Musicians find people nearby, connect through groups, and message each other.", label: "Legato Networks", image: null, tags: ["Discovery", "Realtime"] },
+  { slug: "kavoogo", company: "KavooGo", title: "Campaign activities, rewards, and payouts", desc: "Participants complete surveys and videos, earn rewards, and request mobile-money payouts.", label: "KavooGo", image: null, tags: ["Campaigns", "Payouts"] },
 ];
 
 export default function Home() {
@@ -100,7 +100,7 @@ export default function Home() {
         <div className="wrap home-hero-grid">
           <div className="home-hero-copy">
             <p className="eyebrow">Product engineer · Mobile, backend &amp; systems</p>
-            <h1>I build mobile, web, and backend products.</h1>
+            <h1>My work spans mobile, web, and backend systems.</h1>
             <p className="home-hero-lede">I work with small teams to turn business needs into clear requirements, design the system, and build the software. My work includes bookings, payments, discovery, and operations.</p>
             <div className="home-hero-actions">
               <a className="home-text-link" href="#selected-work">Explore selected work <ArrowIcon direction="down" /></a>
@@ -119,8 +119,8 @@ export default function Home() {
       <section className="home-work" id="selected-work">
         <div className="wrap">
           <div className="home-section-top">
-            <div><p className="eyebrow">Selected work</p><h2>Selected projects</h2></div>
-            <Link to="/products" className="home-text-link">All product case studies <ArrowIcon direction="northeast" /></Link>
+            <div><p className="eyebrow">Work</p><h2>Systems I’ve worked on</h2></div>
+            <Link to="/products" className="home-text-link">Browse all work <ArrowIcon direction="northeast" /></Link>
           </div>
           <div className="home-case-grid">
             {featuredProducts.map((product, index) => (

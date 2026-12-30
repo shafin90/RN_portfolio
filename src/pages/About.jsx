@@ -24,7 +24,7 @@ export default function About() {
               <p className="about-intro-story">Since my first internship in 2023, I’ve moved across mobile, backend, and operations. Each product has widened my view of the work: from a screen that feels right to the booking, payment, or workflow that must remain right after launch.</p>
               <div className="about-intro-footer">
                 <Link to="/products">Explore the product work <span aria-hidden="true">↗</span></Link>
-                <span>Product · Engineering · Operations</span>
+                <span>Apps · Engineering · Operations</span>
               </div>
             </div>
             <div className="about-photo-story" aria-label="Moments from Mashrafi’s engineering journey">
@@ -65,7 +65,7 @@ export default function About() {
       <section className="cred about-cred">
         <div className="wrap">
           <p className="eyebrow">How I work</p>
-          <h2>Product and engineering work</h2>
+          <h2>Work across apps and systems</h2>
           <div className="cred-grid">
             <div className="cred-item"><strong>Mobile and backend</strong><span>Systems designed across the app and the services it depends on.</span></div>
             <div className="cred-item"><strong>From idea to production</strong><span>Product decisions, implementation, launch, and follow-through.</span></div>

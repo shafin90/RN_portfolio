@@ -38,7 +38,7 @@ export default function Nav() {
         </button>
         <nav id="primary-navigation" className={`nav-links${open ? " open" : ""}`}>
           <NavLink to="/" end onClick={() => setOpen(false)}>Home</NavLink>
-          <NavLink to="/products" onClick={() => setOpen(false)}>Product</NavLink>
+          <NavLink to="/products" onClick={() => setOpen(false)}>Work</NavLink>
           <NavLink to="/blog" onClick={() => setOpen(false)}>Blog</NavLink>
           <NavLink to="/about" onClick={() => setOpen(false)}>About</NavLink>
           <NavLink to="/contact" onClick={() => setOpen(false)}>Contact</NavLink>

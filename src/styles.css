@@ -77,21 +77,20 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   font-weight: 500;
   letter-spacing: 0.02em;
   position: relative;
-  padding: 7px 9px 11px;
-  border-radius: 8px;
-  transition: color 0.2s ease, background 0.2s ease;
+  padding: 7px 0 9px;
+  transition: color 0.2s ease;
 }
 .nav-links a::after {
   content: "";
   position: absolute;
   left: 0; bottom: 0;
   width: 0; height: 1px;
-  background: var(--text);
+  background: var(--accent);
   transition: width 0.25s ease;
 }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); }
-.nav-links a[aria-current="page"] { font-weight: 700; background: rgba(156, 120, 82, 0.1); }
-.nav-links a:hover::after, .nav-links a[aria-current="page"]::after { width: calc(100% - 18px); left: 9px; }
+.nav-links a[aria-current="page"] { font-weight: 600; }
+.nav-links a:hover::after, .nav-links a[aria-current="page"]::after { width: 100%; }
 .nav-cta {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 10px 20px; border-radius: 999px;
@@ -107,9 +106,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 @media (max-width: 768px) {
   .nav-links { display: none; }
   .nav-links.open { display: flex; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 0; }
-  .nav-links.open a { width: 100%; border-radius: 0; padding: 14px 24px; }
-  .nav-links.open a[aria-current="page"] { background: rgba(156, 120, 82, 0.1); }
-  .nav-links.open a::after, .nav-links.open a:hover::after, .nav-links.open a[aria-current="page"]::after { left: 24px; width: calc(100% - 48px); }
+  .nav-links.open a { position: relative; width: 100%; padding: 14px 24px; }
+  .nav-links.open a[aria-current="page"] { color: var(--accent); background: transparent; }
+  .nav-links.open a[aria-current="page"]::before { position: absolute; top: 50%; left: 12px; width: 3px; height: 16px; border-radius: 3px; background: var(--accent); content: ""; transform: translateY(-50%); }
+  .nav-links.open a::after, .nav-links.open a:hover::after, .nav-links.open a[aria-current="page"]::after { left: 24px; width: 0; }
   .nav-cta { display: none; }
   .nav-toggle { display: block; }
 }

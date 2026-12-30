@@ -6,15 +6,15 @@ export default function CaseStudiesIndex() {
     <section className="page products-page" id="case-studies">
       <div className="wrap">
         <div className="page-head">
-          <p className="eyebrow">Products</p>
-          <h1>Selected projects</h1>
-          <p className="lede">Products I helped build and improve, including mobile apps, backend services, and operations tools.</p>
+          <p className="eyebrow">Work</p>
+          <h1>My work</h1>
+          <p className="lede">Systems I’ve worked on, from bus bookings and boat tickets to musician discovery, devotional content, and campaign rewards.</p>
         </div>
         <ul className="post-list product-list">
           {products.map((p) => (
             <li key={p.slug}>
               <Link to={`/products/${p.slug}`}>
-                <time>{p.company} · Product case study</time>
+                <time>{p.company}</time>
                 <h2>{p.title}</h2>
                 <p>{p.desc}</p>
               </Link>
