@@ -116,6 +116,27 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="home-proof">
+        <div className="wrap">
+          <div className="home-section-top">
+            <div><p className="eyebrow">Recommendations</p><h2>Feedback from people I’ve worked with</h2></div>
+            <a className="upwork-badge" href="https://www.upwork.com/freelancers/~0162ee796651f12a34" target="_blank" rel="noreferrer"><span className="upwork-mark">U</span><span><strong>Top Rated</strong><small>Upwork freelancer</small></span><ArrowIcon direction="northeast" /></a>
+          </div>
+          <div className="home-recommendation-grid">
+            {recommendations.map((item) => (
+              <blockquote className="home-recommendation" key={item.name}>
+                <p>“{item.quote}”</p>
+                <footer>
+                  {item.image ? <img src={item.image} alt="" loading="lazy" /> : <span className="recommendation-avatar" aria-hidden="true">CM</span>}
+                  <span className="home-recommendation-byline"><a href={item.url} target="_blank" rel="noreferrer">{item.name}<ArrowIcon direction="northeast" /></a><small>{item.role}</small><small>{item.context}</small></span>
+                </footer>
+                <time className="home-recommendation-date">{item.date}</time>
+              </blockquote>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="home-work" id="selected-work">
         <div className="wrap">
           <div className="home-section-top">
@@ -139,27 +160,6 @@ export default function Home() {
                 </div>
                 <Link className="home-case-link" to={"/products/" + product.slug}>Read the case study <ArrowIcon /></Link>
               </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="home-proof">
-        <div className="wrap">
-          <div className="home-section-top">
-            <div><p className="eyebrow">Recommendations</p><h2>Feedback from people I’ve worked with</h2></div>
-            <a className="upwork-badge" href="https://www.upwork.com/freelancers/~0162ee796651f12a34" target="_blank" rel="noreferrer"><span className="upwork-mark">U</span><span><strong>Top Rated</strong><small>Upwork freelancer</small></span><ArrowIcon direction="northeast" /></a>
-          </div>
-          <div className="home-recommendation-grid">
-            {recommendations.map((item) => (
-              <blockquote className="home-recommendation" key={item.name}>
-                <p>“{item.quote}”</p>
-                <footer>
-                  {item.image ? <img src={item.image} alt="" loading="lazy" /> : <span className="recommendation-avatar" aria-hidden="true">CM</span>}
-                  <span className="home-recommendation-byline"><a href={item.url} target="_blank" rel="noreferrer">{item.name}<ArrowIcon direction="northeast" /></a><small>{item.role}</small><small>{item.context}</small></span>
-                </footer>
-                <time className="home-recommendation-date">{item.date}</time>
-              </blockquote>
             ))}
           </div>
         </div>
