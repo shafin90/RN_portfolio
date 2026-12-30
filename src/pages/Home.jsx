@@ -25,7 +25,7 @@ const featuredProducts = [
   {
     slug: "govihari",
     company: "Govihari",
-    stage: "Delivered",
+    stage: "Delivered · awaiting release",
     title: "River-boat booking and boarding tickets",
     summary: "A mobile app for choosing a boat, paying for seats, and getting a boarding ticket.",
     decisions: [
@@ -89,8 +89,8 @@ const recommendations = [
 
 export const products = [
   ...featuredProducts.map((product) => ({ ...product, desc: product.summary, label: product.company, image: null })),
-  { slug: "legato", company: "Legato Networks", title: "Musician discovery, groups, and chat", desc: "Musicians find people nearby, connect through groups, and message each other.", label: "Legato Networks", image: null, tags: ["Discovery", "Realtime"] },
-  { slug: "kavoogo", company: "KavooGo", title: "Campaign activities, rewards, and payouts", desc: "Participants complete surveys and videos, earn rewards, and request mobile-money payouts.", label: "KavooGo", image: null, tags: ["Campaigns", "Payouts"] },
+  { slug: "legato", company: "Legato Networks", stage: "Live", title: "Musician discovery, groups, and chat", desc: "Musicians find people nearby, connect through groups, and message each other.", label: "Legato Networks", image: null, tags: ["Discovery", "Realtime"] },
+  { slug: "kavoogo", company: "KavooGo", stage: "Ongoing", title: "Campaign activities, rewards, and payouts", desc: "Participants complete surveys and videos, earn rewards, and request mobile-money payouts.", label: "KavooGo", image: null, tags: ["Campaigns", "Payouts"] },
 ];
 
 export default function Home() {
