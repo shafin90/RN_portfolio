@@ -45,12 +45,12 @@ export default function About() {
         <div className="wrap about-origin-grid">
           <div>
             <p className="eyebrow">How I got into software</p>
-            <h2>Mathematics led me to programming.</h2>
+            <h2>From mathematics to software engineering.</h2>
           </div>
           <div className="about-origin-copy">
-            <p>I studied Mathematics at Jagannath University. C programming, data structures, and algorithms were part of my studies, and working through them made me curious about how software is built.</p>
-            <p>During the COVID lockdown, I wanted to keep learning, so I studied Python online and made a few games. I liked that programming brought logic and creativity together: solving a clear problem, then making something that worked.</p>
-            <p>That interest is what led me to choose software engineering and look for my first development role.</p>
+            <p>When I started studying Mathematics at Jagannath University, I did not expect it to lead me into software engineering. C programming, data structures, and algorithms were part of my studies. I enjoyed working through them and became curious about how code could turn an idea into something people could use.</p>
+            <p>During the COVID lockdown, I wanted to keep learning beyond my classes. I studied Python online and made a few games. That was when programming started to feel like a fit: logic helped me work through a problem, and creativity let me build something from the solution.</p>
+            <p>I decided to pursue software development, and in November 2023 I joined Hygwell as a web development intern. That first role gave me a way to take what I had learned on my own and use it on real websites with a team.</p>
             <p className="about-education"><strong>Education</strong><span>Bachelor’s in Mathematics · Jagannath University</span></p>
           </div>
         </div>
@@ -80,18 +80,6 @@ export default function About() {
                 </div>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-      <section className="cred about-cred">
-        <div className="wrap">
-          <p className="eyebrow">How I work</p>
-          <h2>Work across apps and systems</h2>
-          <div className="cred-grid">
-            <div className="cred-item"><strong>Mobile and backend</strong><span>Systems designed across the app and the services it depends on.</span></div>
-            <div className="cred-item"><strong>From idea to production</strong><span>Product decisions, implementation, launch, and follow-through.</span></div>
-            <div className="cred-item"><strong>Multiple domains</strong><span>Booking, payments, discovery, content, and rewards.</span></div>
-            <div className="cred-item"><strong>Founder collaboration</strong><span>Direct partnership to turn uncertainty into buildable decisions.</span></div>
           </div>
         </div>
       </section>
