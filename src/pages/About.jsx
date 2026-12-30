@@ -73,11 +73,18 @@ export default function About() {
             <p className="eyebrow">Experience</p>
             <h2>Career experience</h2>
             <p className="lede">From my first internship to contract and remote roles.</p>
-            <a className="about-upwork-link" href="https://www.upwork.com/freelancers/~0162ee796651f12a34" target="_blank" rel="noreferrer" aria-label="View my Top Rated Upwork profile">
-              <span className="about-upwork-brand">UPWORK</span>
-              <span className="about-upwork-copy"><strong>Top Rated</strong><small>View my freelancer profile</small></span>
-              <span className="about-upwork-arrow" aria-hidden="true">↗</span>
-            </a>
+            <div className="about-profile-links">
+              <a className="about-upwork-link" href="https://www.upwork.com/freelancers/~0162ee796651f12a34" target="_blank" rel="noreferrer" aria-label="View my Top Rated Upwork profile">
+                <span className="about-upwork-brand">UPWORK</span>
+                <span className="about-upwork-copy"><strong>Top Rated</strong><small>View my freelancer profile</small></span>
+                <span className="about-upwork-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a className="about-github-link" href="https://github.com/shafin90" target="_blank" rel="noreferrer" aria-label="View my GitHub profile">
+                <span className="about-github-brand">GITHUB</span>
+                <span className="about-upwork-copy"><strong>Code profile</strong><small>Repositories and activity</small></span>
+                <span className="about-upwork-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
           <div className="career-timeline">
             {career.map((item) => (

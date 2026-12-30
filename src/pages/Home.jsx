@@ -112,7 +112,7 @@ export default function Home() {
             <div className="home-hero-actions">
               <a className="home-text-link" href="#selected-work">See my work <ArrowIcon direction="down" /></a>
             </div>
-            <div className="home-hero-proof" aria-label="Engineering priorities">
+            <div className="home-hero-proof" aria-label="Focus areas">
               <span>Cost optimization</span><i aria-hidden="true" /><span>Security</span><i aria-hidden="true" /><span>User psychology</span><i aria-hidden="true" /><span>Business impact</span>
             </div>
           </div>
@@ -175,7 +175,6 @@ export default function Home() {
       <section className="home-focus">
         <div className="wrap">
           <div className="home-focus-heading">
-            <p className="eyebrow">Engineering priorities</p>
             <h2>How I make system decisions</h2>
             <p className="lede">I use these four checks to keep the system useful, secure, and within the cost the business can support.</p>
           </div>
