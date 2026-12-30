@@ -1971,6 +1971,16 @@ h3 { font-size: clamp(20px, 2.2vw, 27px); line-height: 1.3; }
   font-size: 13px;
   font-weight: 700;
 }
+.home-focus { padding: clamp(72px, 9vw, 112px) 0; border-top: 1px solid var(--line); background: var(--surface); }
+.home-focus-heading { max-width: 42rem; margin-bottom: 36px; }
+.home-focus-heading .eyebrow { margin-bottom: 10px; }
+.home-focus-heading h2 { margin-bottom: 10px; font-size: clamp(27px, 3vw, 36px); }
+.home-focus-heading .lede { max-width: 38rem; color: var(--muted); font-size: 15px; }
+.home-focus-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.home-focus-grid article { padding-top: 16px; border-top: 1px solid var(--line); }
+.home-focus-number { color: var(--accent); font-size: 11px; font-weight: 700; }
+.home-focus-grid h3 { margin: 12px 0 8px; font-size: 16px; line-height: 1.4; }
+.home-focus-grid p { color: var(--muted); font-size: 13px; line-height: 1.7; }
 @media (max-width: 640px) {
   .home-hero h1,
   .about-intro-copy h1,
@@ -1986,5 +1996,9 @@ h3 { font-size: clamp(20px, 2.2vw, 27px); line-height: 1.3; }
   .about-cred h2 {
     font-size: 27px;
   }
+  .home-focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }
   .case-story-section ol { gap: 10px; }
+}
+@media (max-width: 420px) {
+  .home-focus-grid { grid-template-columns: 1fr; }
 }
