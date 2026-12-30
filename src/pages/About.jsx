@@ -24,7 +24,7 @@ export default function About() {
               <p className="about-intro-story">I studied Mathematics before moving into software engineering. Since starting as a web development intern in 2023, I’ve worked across websites, mobile apps, backend services, and operations.</p>
               <div className="about-intro-footer">
                 <Link to="/products">See my work <span aria-hidden="true">↗</span></Link>
-                <a className="about-github-shortcut" href="https://github.com/shafin90" target="_blank" rel="noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+                <a className="about-github-shortcut" href="https://github.com/shafin90" target="_blank" rel="noreferrer" aria-label="GitHub profile: github.com/shafin90">github.com/shafin90 <span aria-hidden="true">↗</span></a>
                 <span>Apps · Engineering · Operations</span>
               </div>
             </div>
