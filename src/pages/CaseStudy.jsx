@@ -19,10 +19,10 @@ function linkType(label) {
   const value = label.toLowerCase();
   if (value.includes("google play")) return "Android app · Google Play";
   if (value.includes("app store")) return "iPhone & iPad app · App Store";
-  if (value.includes("website")) return "Product website";
+  if (value.includes("website")) return "Website";
   if (value.includes("backoffice")) return "Operator web dashboard";
-  if (value.includes("walkthrough")) return "Product walkthrough video";
-  return "Product link";
+  if (value.includes("walkthrough")) return "Walkthrough video";
+  return "Related link";
 }
 
 function linkAction(label) {
@@ -72,6 +72,21 @@ export default function CaseStudy() {
           <p className="lede case-study-lede">{item.excerpt}</p>
         </header>
 
+        {item.productLinks?.length > 0 && (
+          <section className="case-product-resources" aria-label="Work links">
+            <p className="eyebrow">Available links</p>
+            <nav className="case-product-links case-product-link-cards" aria-label={`${item.company} links`}>
+              {item.productLinks.map((link) => (
+                <a href={link.url} key={link.url} target="_blank" rel="noreferrer">
+                  <span className="case-product-link-kind">{linkType(link.label)}</span>
+                  <strong>{link.label}</strong>
+                  <span className="case-product-link-open">{linkAction(link.label)}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg></span>
+                </a>
+              ))}
+            </nav>
+          </section>
+        )}
+
         {item.storySections?.length ? (
           <div className="case-story-sections">
             {item.storySections.map((section) => (
@@ -90,21 +105,6 @@ export default function CaseStudy() {
           <div className="case-story-prose">
             {story.map((paragraph, index) => <p key={index}><RichText text={paragraph} /></p>)}
           </div>
-        )}
-
-        {item.productLinks?.length > 0 && (
-          <section className="case-product-resources" aria-label="Product links">
-            <p className="eyebrow">Explore the product</p>
-            <nav className="case-product-links case-product-link-cards" aria-label={`${item.company} product links`}>
-              {item.productLinks.map((link) => (
-                <a href={link.url} key={link.url} target="_blank" rel="noreferrer">
-                  <span className="case-product-link-kind">{linkType(link.label)}</span>
-                  <strong>{link.label}</strong>
-                  <span className="case-product-link-open">{linkAction(link.label)}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg></span>
-                </a>
-              ))}
-            </nav>
-          </section>
         )}
 
         <p className="case-story-back"><Link to="/products">← All work</Link></p>

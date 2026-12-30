@@ -1918,6 +1918,13 @@ h3 { font-size: clamp(20px, 2.2vw, 27px); line-height: 1.3; }
   line-height: 1.9;
   content: counter(home-decision, decimal-leading-zero);
 }
+.case-story .case-product-resources {
+  width: 100%;
+  max-width: none;
+  margin: 32px 0 44px;
+  padding: 0;
+  border: 0;
+}
 @media (max-width: 640px) {
   .home-hero h1,
   .about-intro-copy h1,
