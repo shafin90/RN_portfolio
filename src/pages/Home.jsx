@@ -101,7 +101,7 @@ export default function Home() {
           <div className="home-hero-copy">
             <p className="eyebrow">Product engineer · Mobile, backend &amp; systems</p>
             <h1>I work across the whole system.</h1>
-            <p className="home-hero-lede">I work from business requirements and architecture through mobile and web apps, APIs, data, integrations, and operations.</p>
+            <p className="home-hero-lede">I cover requirements and architecture, apps, APIs, data, integrations, and operations. At each step, I estimate build and running costs to avoid unnecessary spend, design secure access and data flows, and prioritize work by its expected business impact.</p>
             <div className="home-hero-actions">
               <a className="home-text-link" href="#selected-work">See my work <ArrowIcon direction="down" /></a>
             </div>
