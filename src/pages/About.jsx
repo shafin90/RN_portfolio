@@ -24,6 +24,7 @@ export default function About() {
               <p className="about-intro-story">I studied Mathematics before moving into software engineering. Since starting as a web development intern in 2023, I’ve worked across websites, mobile apps, backend services, and operations.</p>
               <div className="about-intro-footer">
                 <Link to="/products">See my work <span aria-hidden="true">↗</span></Link>
+                <a className="about-github-shortcut" href="https://github.com/shafin90" target="_blank" rel="noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
                 <span>Apps · Engineering · Operations</span>
               </div>
             </div>
@@ -77,11 +78,6 @@ export default function About() {
               <a className="about-upwork-link" href="https://www.upwork.com/freelancers/~0162ee796651f12a34" target="_blank" rel="noreferrer" aria-label="View my Top Rated Upwork profile">
                 <span className="about-upwork-brand">UPWORK</span>
                 <span className="about-upwork-copy"><strong>Top Rated</strong><small>View my freelancer profile</small></span>
-                <span className="about-upwork-arrow" aria-hidden="true">↗</span>
-              </a>
-              <a className="about-github-link" href="https://github.com/shafin90" target="_blank" rel="noreferrer" aria-label="View my GitHub profile">
-                <span className="about-github-brand">GITHUB</span>
-                <span className="about-upwork-copy"><strong>Code profile</strong><small>Repositories and activity</small></span>
                 <span className="about-upwork-arrow" aria-hidden="true">↗</span>
               </a>
             </div>
