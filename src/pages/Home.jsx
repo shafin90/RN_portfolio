@@ -100,13 +100,13 @@ export default function Home() {
         <div className="wrap home-hero-grid">
           <div className="home-hero-copy">
             <p className="eyebrow">Product engineer · Mobile, backend &amp; systems</p>
-            <h1>My work spans mobile, web, and backend systems.</h1>
-            <p className="home-hero-lede">I work with small teams to turn business needs into clear requirements, design the system, and build the software. My work includes bookings, payments, discovery, and operations.</p>
+            <h1>I work across the whole system.</h1>
+            <p className="home-hero-lede">I work from business requirements and architecture through mobile and web apps, APIs, data, integrations, and operations.</p>
             <div className="home-hero-actions">
-              <a className="home-text-link" href="#selected-work">Explore selected work <ArrowIcon direction="down" /></a>
+              <a className="home-text-link" href="#selected-work">See my work <ArrowIcon direction="down" /></a>
             </div>
-            <div className="home-hero-proof" aria-label="Focus areas">
-              <span>Mobile apps</span><i aria-hidden="true" /><span>APIs</span><i aria-hidden="true" /><span>Operations</span>
+            <div className="home-hero-proof" aria-label="Engineering priorities">
+              <span>Cost optimization</span><i aria-hidden="true" /><span>Security</span><i aria-hidden="true" /><span>Business impact</span>
             </div>
           </div>
           <figure className="home-hero-portrait">
@@ -134,7 +134,7 @@ export default function Home() {
                 <div className="home-case-info">
                   <div className="home-case-decision">
                     <span>Key decisions</span>
-                    <ul>{product.decisions.map((decision) => <li key={decision}>{decision}</li>)}</ul>
+                    <ol>{product.decisions.map((decision) => <li key={decision}>{decision}</li>)}</ol>
                   </div>
                 </div>
                 <Link className="home-case-link" to={"/products/" + product.slug}>Read the case study <ArrowIcon /></Link>

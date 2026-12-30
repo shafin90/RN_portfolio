@@ -1891,6 +1891,33 @@ h3 { font-size: clamp(20px, 2.2vw, 27px); line-height: 1.3; }
 .case-study h2 {
   font-size: clamp(20px, 2vw, 24px);
 }
+.home-case-decision ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: home-decision;
+}
+.home-case-decision ol li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 8px;
+  padding: 0;
+  counter-increment: home-decision;
+}
+.home-case-decision ol li::before {
+  position: static;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.9;
+  content: counter(home-decision, decimal-leading-zero);
+}
 @media (max-width: 640px) {
   .home-hero h1,
   .about-intro-copy h1,
