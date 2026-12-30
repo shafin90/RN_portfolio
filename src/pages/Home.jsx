@@ -175,7 +175,6 @@ export default function Home() {
       <section className="home-focus">
         <div className="wrap">
           <div className="home-focus-heading">
-            <h2>How I make system decisions</h2>
             <p className="lede">I use these four checks to keep the system useful, secure, and within the cost the business can support.</p>
           </div>
           <div className="home-focus-grid">
