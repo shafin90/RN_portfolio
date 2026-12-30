@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "security-is-part-of-the-workflow",
+    "time": "Security · 5 min",
+    "title": "Security belongs in the workflow",
+    "excerpt": "A secure product is shaped by every request, role, data boundary, and recovery path—not only by its login screen."
+  },
+  {
+    "slug": "estimate-the-cost-of-a-workflow",
+    "time": "Cost · 5 min",
+    "title": "Estimate the cost of a workflow",
+    "excerpt": "Cost optimization starts before infrastructure is chosen: include engineering effort, per-operation spend, support, and the cost of failure."
+  },
+  {
+    "slug": "choose-work-by-business-impact",
+    "time": "Business impact · 5 min",
+    "title": "Choose work by its business impact",
+    "excerpt": "A technical improvement matters when it changes an outcome the business cares about. Define the problem, expected effect, and evidence before committing the work."
+  },
+  {
+    "slug": "understand-why-users-hesitate",
+    "time": "User psychology · 5 min",
+    "title": "Understand why users hesitate",
+    "excerpt": "Good product decisions account for what users expect, fear, and already know—not just the steps an implementation needs."
+  },
+  {
+    "slug": "turn-vague-requests-into-requirements",
+    "time": "Product thinking · 6 min",
+    "title": "Turn vague requests into requirements",
+    "excerpt": "A request is a starting signal, not a specification. Make the customer problem, business rule, and failure behavior clear before choosing an implementation."
+  },
+  {
+    "slug": "put-boundaries-where-rules-change",
+    "time": "Architecture · 6 min",
+    "title": "Put boundaries where the rules change",
+    "excerpt": "A useful architecture follows business responsibilities and failure behavior. Split a system when the operational benefit is real, not because a diagram looks cleaner."
+  },
+  {
+    "slug": "make-database-protect-invariants",
+    "time": "Database engineering · 6 min",
+    "title": "Make the database protect important rules",
+    "excerpt": "Application checks help users, but durable invariants belong close to the data. Design schemas and transactions around the states the business must never contradict."
+  },
+  {
+    "slug": "design-retries-around-duplicate-work",
+    "time": "Reliability · 6 min",
+    "title": "Design retries around duplicate work",
+    "excerpt": "Networks fail after a server may already have completed the action. Make requests safe to repeat and give operations a way to reconcile uncertain outcomes."
+  },
+  {
+    "slug": "keep-booking-inventory-honest",
+    "time": "Booking systems · 6 min",
+    "title": "Keep booking inventory honest under concurrency",
+    "excerpt": "A seat is a scarce promise. Search results, temporary holds, payment, and confirmation need a consistent rule for who owns it at each moment."
+  },
+  {
+    "slug": "api-contracts-are-product-behavior",
+    "time": "API design · 6 min",
+    "title": "API contracts are product behavior",
+    "excerpt": "Response shapes, errors, permissions, and pagination determine how apps and operators experience the system. Treat the API as a shared product boundary."
+  },
+  {
+    "slug": "background-jobs-need-owners",
+    "time": "Distributed systems · 6 min",
+    "title": "Background jobs still need an owner",
+    "excerpt": "Moving work to a queue changes when it runs, not who is responsible for its result. Design retries, visibility, and recovery with the user workflow."
+  },
+  {
+    "slug": "instrument-signals-for-action",
+    "time": "Observability · 6 min",
+    "title": "Instrument signals that lead to action",
+    "excerpt": "Telemetry is useful when it helps someone decide what to change or resolve. Connect technical signals to customer and operational outcomes."
+  },
+  {
+    "slug": "offline-is-a-system-contract",
+    "time": "Mobile systems · 6 min",
+    "title": "Offline support is a system contract",
+    "excerpt": "Decide what remains available without a network, what must wait for the server, and how local changes are reconciled when connectivity returns."
+  },
+  {
+    "slug": "ai-needs-a-cost-and-failure-plan",
+    "time": "AI engineering · 6 min",
+    "title": "An AI feature needs a cost and failure plan",
+    "excerpt": "A model call is a dependency with variable cost and uncertain output. Decide where it helps, what data it sees, and how the product behaves when it fails."
+  }
+]

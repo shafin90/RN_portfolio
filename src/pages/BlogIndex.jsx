@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import posts from "../data/posts.json";
+import posts from "../data/postsIndex.json";
 
 export default function BlogIndex() {
   return (
