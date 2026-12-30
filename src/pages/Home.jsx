@@ -87,13 +87,6 @@ const recommendations = [
   },
 ];
 
-const engineeringFocus = [
-  { title: "Cost optimization", detail: "Estimate development and per-operation running costs before choosing an approach. Avoid infrastructure or complexity without clear business value." },
-  { title: "Security", detail: "Protect identity, permissions, sensitive data, and integrations at each boundary. Include security in the design from the start." },
-  { title: "User psychology", detail: "Understand the target user’s goals, habits, and hesitation. Use that to shape the steps, information, and defaults in a workflow." },
-  { title: "Business impact", detail: "Prioritize work by its intended effect on users and the business, then define a signal to review after release." },
-];
-
 export const products = [
   ...featuredProducts.map((product) => ({ ...product, desc: product.summary, label: product.company, image: null })),
   { slug: "legato", company: "Legato Networks", stage: "Live", title: "Musician discovery, groups, and chat", desc: "Musicians find people nearby, connect through groups, and message each other.", label: "Legato Networks", image: null, tags: ["Discovery", "Realtime"] },
@@ -166,23 +159,6 @@ export default function Home() {
                   </div>
                 </div>
                 <Link className="home-case-link" to={"/products/" + product.slug}>Read the case study <ArrowIcon /></Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="home-focus">
-        <div className="wrap">
-          <div className="home-focus-heading">
-            <p className="lede">I use these four checks to keep the system useful, secure, and within the cost the business can support.</p>
-          </div>
-          <div className="home-focus-grid">
-            {engineeringFocus.map((item, index) => (
-              <article key={item.title}>
-                <span className="home-focus-number">0{index + 1}</span>
-                <h3>{item.title}</h3>
-                <p>{item.detail}</p>
               </article>
             ))}
           </div>
