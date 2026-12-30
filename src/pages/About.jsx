@@ -55,6 +55,17 @@ export default function About() {
           </div>
         </div>
       </section>
+      <section className="about-focus">
+        <div className="wrap">
+          <p className="eyebrow">What I pay attention to</p>
+          <div className="about-focus-grid">
+            <article><span>01</span><div><h3>Cost optimization</h3><p>Estimate build and operating costs per workflow, and avoid spend without a clear business reason.</p></div></article>
+            <article><span>02</span><div><h3>Security</h3><p>Set trust boundaries and protect sensitive data and operations at every system edge.</p></div></article>
+            <article><span>03</span><div><h3>User psychology</h3><p>Understand target users’ goals, habits, and friction before choosing flows or features.</p></div></article>
+            <article><span>04</span><div><h3>Business impact</h3><p>Prioritize work by the result it should create for customers and the business.</p></div></article>
+          </div>
+        </div>
+      </section>
 
       <section className="career-section">
         <div className="wrap">

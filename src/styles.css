@@ -876,6 +876,13 @@ h3 { font-weight: 650; }
 .about-education { display: flex; flex-direction: column; gap: 3px; margin-top: 26px !important; padding-top: 18px; border-top: 1px solid var(--line); }
 .about-education strong { color: var(--text); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 .about-education span { color: var(--text); }
+.about-focus { padding: 46px 0 58px; border-bottom: 1px solid var(--line); }
+.about-focus > .wrap > .eyebrow { margin-bottom: 20px; }
+.about-focus-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.about-focus-grid article { display: flex; gap: 12px; padding-top: 15px; border-top: 1px solid var(--line); }
+.about-focus-grid article > span { color: var(--accent); font-size: 11px; font-weight: 700; }
+.about-focus-grid h3 { margin: -3px 0 6px; font-size: 15px; line-height: 1.35; }
+.about-focus-grid p { color: var(--muted); font-size: 13px; line-height: 1.6; }
 .about-upwork-link { display: inline-flex; align-items: center; gap: 14px; margin-top: 4px; padding: 12px 16px; border: 1px solid var(--line); border-left: 3px solid #14a800; border-radius: 6px; background: #fff; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
 .about-upwork-link:hover { border-color: #14a800; box-shadow: 0 8px 22px rgba(20, 168, 0, .1); transform: translateY(-1px); }
 .about-upwork-brand { color: #14a800; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
@@ -893,6 +900,7 @@ h3 { font-weight: 650; }
   .about-intro { grid-template-columns: 1fr; gap: 34px; }
   .about-origin-grid { grid-template-columns: 1fr; gap: 20px; }
   .about-origin-copy { font-size: 15px; }
+  .about-focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-intro-copy h1 { max-width: 13ch; font-size: clamp(40px, 11vw, 58px); }
   .about-intro-footer { margin-top: 24px; }
   .about-photo-story { grid-template-columns: 1fr; gap: 18px; }
@@ -902,6 +910,7 @@ h3 { font-weight: 650; }
 }
 @media (max-width: 420px) {
   .about-photo-note { flex-direction: column; gap: 2px; }
+  .about-focus-grid { grid-template-columns: 1fr; }
 }
 
 /* Contact methods are presented as direct, accessible destinations. */
