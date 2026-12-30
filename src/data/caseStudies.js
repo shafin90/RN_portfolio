@@ -463,6 +463,19 @@ const caseStudies = [
           "Applied shared CORS configuration, Helmet security headers, and response compression across API routes.",
         ],
       },
+      {
+        title: "Product decisions and their impact",
+        intro: "The product promise depends on several systems agreeing: the fare shown before checkout, the amount captured, the seats assigned, and the ticket an operator scans at boarding.",
+        bullets: [
+          "Kept guest checkout because a one-off river trip should not require a full account; paired it with phone and booking-reference lookup so lower signup friction still has a recovery path.",
+          "Let the app preview the changing fare for a responsive flow, then recalculated and checked the amount on the server; this keeps the interaction quick without trusting a client-submitted total.",
+          "Used a short-lived booking record to bridge checkout, then made the worker’s conditional seat decrement the final capacity guard inside a MongoDB transaction; the remaining trade-off is that initial hold creation is not itself atomic and needs stronger reservation semantics.",
+          "Made Razorpay signature, provider status, and amount checks prerequisites for booking persistence; the extra round trip can leave a customer waiting, but it prevents a client return screen from becoming financial proof.",
+          "Stored passenger roster and purchased price breakdown with the booking so the generated ticket and operator view reflect the same transaction even if catalog prices change later.",
+          "Kept cancellation and refund as separate states because recording a cancellation does not prove money was returned; staff can distinguish a pending refund from a completed settlement.",
+          "Delivered a connected passenger app, backend, and operator dashboard for discovery, checkout, ticket retrieval, and booking operations. The project is delivered and awaiting live release; verified usage or revenue results were not available to claim.",
+        ],
+      },
     ],
     atAGlance: [
       { number: "01", title: "Let guests book without creating a full account." },
@@ -1073,6 +1086,64 @@ const caseStudies = [
       { number: "04", title: "Make partner operations part of the product architecture." },
     ],
     scopeNote: "Repository implementation: campaign creation/targeting, participant activities, survey callbacks, rewards, partner/admin tools, and PayDunya wallet/payout flows. The broader product brief includes ride booking, Colis pickup/delivery, and MTN MoMo; those are shown only in the Full product brief map mode and are not presented as shipped repository functionality.",
+    storySections: [
+      {
+        title: "Product shape and business problem",
+        intro: "KavooGO connects partner-funded campaigns to participant activities, earned rewards, and mobile-money withdrawal. The hard product problem is preserving trust across eligibility, completion, budget, and payout: finishing an activity should result in one explainable reward, funded by a campaign that can afford it.",
+        bullets: [
+          "The participant app brings campaign discovery, video and survey activities, completion history, notifications, rewards, and withdrawal into one journey.",
+          "Partner and admin tools manage campaign audience, content, dates, budgets, users, transactions, payout providers, and reporting; those operational controls are part of the product, not a separate afterthought.",
+          "I worked across the campaign and reward system with an end-to-end view: activity completion is useful only when the backend can decide eligibility, record the outcome, account for the money, and show a recoverable status to the participant and operations.",
+          "The repository is the source for what is implemented. Rides and Colis delivery belong to the broader product brief, so I keep them outside the shipped-scope claims until their flows and service boundaries exist in the codebase.",
+        ],
+      },
+      {
+        title: "Campaigns, eligibility, and participant progress",
+        intro: "Campaign discovery is a business rule. Returning a campaign means the participant, activity, dates, and available budget must still line up when completion is processed.",
+        bullets: [
+          "Kept campaign targeting and eligibility in the API, where profile, campaign dates, prior participation, and reward budget can be evaluated together instead of relying on a client-side filter that may be stale.",
+          "Modeled campaigns with activity type, audience rules, dates, reward amount, funding, and status so partner configuration maps to the checks needed by participant and settlement flows.",
+          "Saved campaign-scoped activity progress locally and resumed interrupted video/survey work, accepting bounded status polling as a cost for recovering when a completion event is delayed or missed.",
+          "Used provider completion identifiers and database uniqueness around reward eligibility so a retried survey callback does not become a second completed reward for the same user and campaign.",
+          "Uploaded large campaign media directly from the dashboard to Cloudinary, then sent the resulting URL with campaign metadata; this keeps file transfer off the API path while making upload and campaign-save separate steps to handle.",
+          "Kept Socket.IO/status updates for timely participant feedback while retaining database records as the durable outcome; a live socket event alone cannot serve as proof that a reward was recorded.",
+        ],
+      },
+      {
+        title: "Reward accounting and payout decisions",
+        intro: "A displayed balance can hide several different obligations. Campaign funding, allocated budget, earned reward, reserved withdrawal, and provider settlement need distinct records and state transitions.",
+        bullets: [
+          "Separated gross campaign budget, platform fee, spendable allocation, per-activity reward, used budget, and remaining budget; this adds accounting fields but makes campaign capacity and spend explainable.",
+          "Made reward issuance a database transaction that checks remaining campaign budget, records completion, credits participant balance, and writes the transaction together; this protects against partial success across the core money records.",
+          "Accepted serialized updates around a campaign’s budget as the trade-off for avoiding overspend under concurrent completions; if volume grows, the hot campaign row and grant throughput become explicit scaling signals.",
+          "Blocked budget creation or reward settlement when the USD/XOF rate is unavailable, preferring a temporary pause to silently pricing rewards against an unknown conversion.",
+          "Reserved withdrawal funds and created a pending transaction in a short database transaction before calling PayDunya; provider latency stays outside the database lock, and a failed initiation has a compensating balance path.",
+          "Kept withdrawal initiation and final provider settlement as separate states, so a request accepted by an integration is not presented as cash received before confirmation arrives.",
+        ],
+      },
+      {
+        title: "Integrations, retries, and operational recovery",
+        intro: "Survey and payment providers can retry callbacks, respond late, or disagree temporarily with the application. The system needs stable references and an operations path to resolve those differences.",
+        bullets: [
+          "Validated survey-provider callbacks and payment references at the API boundary, then deduplicated financial events and locked target transactions before applying state changes.",
+          "Used provider identifiers and internal transaction references so the participant and operations team can look up a payout without treating a browser redirect as the source of truth.",
+          "Accepted that internal and provider state may temporarily diverge; the trade-off is operational reconciliation work, which should be visible through a replayable event queue and aging unresolved records.",
+          "Kept PayDunya deposits, partner campaign allocation, participant rewards, and participant disbursement as separate flows because each has a different actor, funding source, and settlement lifecycle.",
+          "The current auto-decline path releases internal allocation, but its refund routine is a placeholder rather than a provider refund. I would not label that state ‘refunded’ until an external refund is confirmed and reconciled.",
+          "Exposed campaign, user, wallet, transaction, provider, and analytics workflows in the admin surface so support and finance can inspect the records behind a participant-facing status.",
+        ],
+      },
+      {
+        title: "System boundary and current outcome",
+        intro: "The current product core is an activity-to-reward platform with partner and finance operations. Its architecture keeps application-owned money state in PostgreSQL and integrates external services at explicit boundaries.",
+        bullets: [
+          "Connected React Native participant journeys and web operations tools to an Express API and PostgreSQL records for campaigns, completions, transactions, wallets, notifications, and partner activity.",
+          "Kept Tripetto survey completion, PayDunya funding/disbursement, Cloudinary media, exchange-rate lookup, and realtime updates as integration edges around application-owned eligibility and ledger state.",
+          "The implementation now links targeted campaigns to participant activity, budget-aware reward grants, wallet history, and payout workflows; no user, revenue, completion, or payout-volume metrics were provided, so I report the delivered capability without inventing numbers.",
+          "Next I would close the provider-refund gap, make webhook replay/reconciliation durable, and measure completion-to-reward rate, budget variance, duplicate callbacks, payout settlement time, and unresolved refund age before connecting ride or delivery value to this wallet.",
+        ],
+      },
+    ],
     sections: [
       {
         number: "01", title: "Product overview", navTitle: "Overview",

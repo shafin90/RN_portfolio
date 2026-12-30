@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -37,11 +37,11 @@ export default function Nav() {
           <span />
         </button>
         <nav id="primary-navigation" className={`nav-links${open ? " open" : ""}`}>
-          <Link to="/" onClick={() => setOpen(false)}>Home</Link>
-          <Link to="/products" onClick={() => setOpen(false)}>Product</Link>
-          <Link to="/blog" onClick={() => setOpen(false)}>Blog</Link>
-          <Link to="/about" onClick={() => setOpen(false)}>About</Link>
-          <Link to="/contact" onClick={() => setOpen(false)}>Contact</Link>
+          <NavLink to="/" end onClick={() => setOpen(false)}>Home</NavLink>
+          <NavLink to="/products" onClick={() => setOpen(false)}>Product</NavLink>
+          <NavLink to="/blog" onClick={() => setOpen(false)}>Blog</NavLink>
+          <NavLink to="/about" onClick={() => setOpen(false)}>About</NavLink>
+          <NavLink to="/contact" onClick={() => setOpen(false)}>Contact</NavLink>
         </nav>
         <Link className="nav-cta" to="/contact">Let’s talk</Link>
       </div>
