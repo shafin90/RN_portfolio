@@ -15,7 +15,7 @@ const featuredProducts = [
     company: "JetExpress",
     stage: "Live",
     title: "Bus booking and parcel delivery",
-    summary: "A transport platform for booking seats and moving parcels across shared routes.",
+    summary: "Passengers book seats, staff verify tickets, and operators manage bus and parcel operations in one system.",
     decisions: [
       "Keep ticket bookings and parcel shipments separate, while sharing trips and vehicles.",
       "Verify payment, tenant access, and seat capacity on the server before confirming bookings.",

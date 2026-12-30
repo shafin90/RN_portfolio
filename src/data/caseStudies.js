@@ -6,8 +6,8 @@ const caseStudies = [
     period: "Jun 2026 — Present",
     status: "Live",
     title: "Bus booking and parcel delivery",
-    detailTitle: "JetExpress — Bus booking and parcel delivery",
-    excerpt: "Passenger bookings and parcel delivery share routes, vehicles, stations, and staff, but each has different rules. The website, passenger app, staff app, and backOffice use the same platform.",
+    detailTitle: "JetExpress — Bus bookings and parcel delivery in one system",
+    excerpt: "JetExpress gives transport operators one system to sell bus seats and move parcels across the same routes. Passengers book on the public website or JetBusExpress, staff verify tickets in stuff_app, and operators use backOffice to manage routes, fleet, schedules, bookings, shipments, and exceptions. I owned the system end to end and kept booking and shipment workflows separate while sharing trip and fleet data, so seat inventory, payment state, and parcel custody stay clear across all four surfaces.",
     meta: [
       { label: "System", value: "Multi-tenant transport platform" },
       { label: "Users", value: "Passengers · operators · field staff" },
