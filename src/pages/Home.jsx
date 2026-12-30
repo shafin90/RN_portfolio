@@ -89,7 +89,7 @@ const recommendations = [
 
 export const products = [
   ...featuredProducts.map((product) => ({ ...product, desc: product.summary, label: product.company, image: null })),
-  { slug: "legato", company: "Legato Networks", title: "Help musicians find the right people nearby.", desc: "Discovery, social connections, groups, and chat for musicians.", label: "Legato Networks", image: null, tags: ["Discovery", "Realtime"] },
+  { slug: "legato", company: "Legato Networks", title: "Musician discovery and messaging", desc: "Discovery, social connections, groups, and chat for musicians.", label: "Legato Networks", image: null, tags: ["Discovery", "Realtime"] },
   { slug: "kavoogo", company: "KavooGo", title: "Campaigns, rewards, and payout accounting", desc: "An ongoing mobility product centered on campaign activity, reward accounting, and payment flows.", label: "KavooGo", image: null, tags: ["Campaigns", "Payouts"] },
 ];
 
@@ -99,20 +99,19 @@ export default function Home() {
       <section className="home-hero">
         <div className="wrap home-hero-grid">
           <div className="home-hero-copy">
-            <p className="eyebrow">Product engineer · Founders &amp; small teams</p>
-            <h1>I build secure products that scale</h1>
-            <p className="home-hero-lede">I turn business priorities and user behavior into product decisions. From architecture through production, I build security in, optimize operating costs as products grow, and measure outcomes against adoption and profitability.</p>
+            <p className="eyebrow">Product engineer · Mobile, backend &amp; systems</p>
+            <h1>I build mobile, web, and backend products.</h1>
+            <p className="home-hero-lede">I work with small teams to turn business needs into clear requirements, design the system, and build the software. My work includes bookings, payments, discovery, and operations.</p>
             <div className="home-hero-actions">
-              <Link className="btn btn-primary" to="/contact">Talk about your product <ArrowIcon /></Link>
               <a className="home-text-link" href="#selected-work">Explore selected work <ArrowIcon direction="down" /></a>
             </div>
             <div className="home-hero-proof" aria-label="Focus areas">
-              <span>Payments</span><i aria-hidden="true" /><span>Bookings</span><i aria-hidden="true" /><span>Operational workflows</span>
+              <span>Mobile apps</span><i aria-hidden="true" /><span>APIs</span><i aria-hidden="true" /><span>Operations</span>
             </div>
           </div>
           <figure className="home-hero-portrait">
             <img src="/portrait.jpg" alt="Mashrafi Ahnam Shafin" />
-            <figcaption><span className="home-status-dot" /> Product decisions through production</figcaption>
+            <figcaption><span className="home-status-dot" /> Mobile, backend, and operations</figcaption>
           </figure>
         </div>
       </section>
@@ -120,7 +119,7 @@ export default function Home() {
       <section className="home-work" id="selected-work">
         <div className="wrap">
           <div className="home-section-top">
-            <div><p className="eyebrow">Selected work</p><h2>Built for real work.</h2></div>
+            <div><p className="eyebrow">Selected work</p><h2>Selected projects</h2></div>
             <Link to="/products" className="home-text-link">All product case studies <ArrowIcon direction="northeast" /></Link>
           </div>
           <div className="home-case-grid">
@@ -148,7 +147,7 @@ export default function Home() {
       <section className="home-proof">
         <div className="wrap">
           <div className="home-section-top">
-            <div><p className="eyebrow">Recommendations</p><h2>Good work is a team effort.</h2></div>
+            <div><p className="eyebrow">Recommendations</p><h2>Feedback from people I’ve worked with</h2></div>
             <a className="upwork-badge" href="https://www.upwork.com/freelancers/~0162ee796651f12a34" target="_blank" rel="noreferrer"><span className="upwork-mark">U</span><span><strong>Top Rated</strong><small>Upwork freelancer</small></span><ArrowIcon direction="northeast" /></a>
           </div>
           <div className="home-recommendation-grid">

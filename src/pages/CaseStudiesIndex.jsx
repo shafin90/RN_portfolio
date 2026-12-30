@@ -6,9 +6,9 @@ export default function CaseStudiesIndex() {
     <section className="page products-page" id="case-studies">
       <div className="wrap">
         <div className="page-head">
-          <p className="eyebrow">Selected product work</p>
-          <h1>Case studies from the product engineering side.</h1>
-          <p className="lede">A selection of products I helped build and improve, from customer-facing apps to the operational workflows behind them.</p>
+          <p className="eyebrow">Products</p>
+          <h1>Selected projects</h1>
+          <p className="lede">Products I helped build and improve, including mobile apps, backend services, and operations tools.</p>
         </div>
         <ul className="post-list product-list">
           {products.map((p) => (

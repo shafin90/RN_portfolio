@@ -1863,3 +1863,47 @@ h3 { font-weight: 650; }
     padding: 18px 20px;
   }
 }
+
+/* Keep page headings readable without making them dominate the content. */
+h1 { font-size: clamp(32px, 3.7vw, 46px); line-height: 1.2; }
+h2 { font-size: clamp(25px, 3vw, 36px); line-height: 1.25; }
+h3 { font-size: clamp(20px, 2.2vw, 27px); line-height: 1.3; }
+.home-hero h1 {
+  max-width: 15ch;
+  font-size: clamp(36px, 4vw, 50px);
+  line-height: 1.14;
+  letter-spacing: -.035em;
+}
+.home-work .home-section-top h2,
+.home-proof .home-section-top h2,
+.about-intro-copy h1,
+.career-section .section-head h2,
+.about-cred h2,
+.contact-intro h1,
+.case-study .section-title,
+.post .section-title,
+.page-head h1 {
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.case-story-section h2,
+.case-study h2 {
+  font-size: clamp(20px, 2vw, 24px);
+}
+@media (max-width: 640px) {
+  .home-hero h1,
+  .about-intro-copy h1,
+  .contact-intro h1,
+  .case-study .section-title,
+  .post .section-title,
+  .page-head h1 {
+    font-size: 32px;
+  }
+  .home-work .home-section-top h2,
+  .home-proof .home-section-top h2,
+  .career-section .section-head h2,
+  .about-cred h2 {
+    font-size: 27px;
+  }
+}

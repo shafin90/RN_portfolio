@@ -50,9 +50,9 @@ export default function Contact() {
     <section className="page contact-page" id="contact">
       <div className="wrap">
         <div className="contact-intro">
-          <p className="eyebrow">Contact</p>
-          <h1>Let’s talk about what you’re building.</h1>
-          <p className="lede">Product Engineer. Tell me what you are building and what needs to work.</p>
+          <p className="eyebrow">Get in touch</p>
+          <h1>Contact me</h1>
+          <p className="lede">Email is the easiest way to reach me. You can also find me on Upwork and LinkedIn.</p>
         </div>
         <div className="contact-grid" aria-label="Ways to connect">
           {contacts.map((contact) => (

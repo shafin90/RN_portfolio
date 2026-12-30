@@ -18,25 +18,25 @@ export default function About() {
         <div className="wrap">
           <div className="about-intro">
             <div className="about-intro-copy">
-              <p className="eyebrow">A little about how I got here</p>
-              <h1>Building products beyond the interface.</h1>
-              <p className="about-intro-lede">I’m Mashrafi Ahnam Shafin, a product engineer who likes understanding the whole promise a product makes—then making sure the system can keep it.</p>
+              <p className="eyebrow">About</p>
+              <h1>About me</h1>
+              <p className="about-intro-lede">I’m Mashrafi Ahnam Shafin, a product engineer working across mobile apps, APIs, and operational systems.</p>
               <p className="about-intro-story">Since my first internship in 2023, I’ve moved across mobile, backend, and operations. Each product has widened my view of the work: from a screen that feels right to the booking, payment, or workflow that must remain right after launch.</p>
               <div className="about-intro-footer">
                 <Link to="/products">Explore the product work <span aria-hidden="true">↗</span></Link>
-                <span>Product thinking · Engineering · Ownership</span>
+                <span>Product · Engineering · Operations</span>
               </div>
             </div>
             <div className="about-photo-story" aria-label="Moments from Mashrafi’s engineering journey">
               <figure className="about-photo about-photo-main">
                 <img src="/about1.jpg" alt="Mashrafi at a Programming Hero community event" />
-                <figcaption>Where the journey began</figcaption>
+                <figcaption>Programming Hero community</figcaption>
               </figure>
               <figure className="about-photo about-photo-stage">
                 <img src="/about3.jpg" alt="Mashrafi speaking at a community event" />
-                <figcaption>Sharing what I learn along the way</figcaption>
+                <figcaption>Speaking at a community event</figcaption>
               </figure>
-              <p className="about-photo-note"><span>2023 → now</span> A career built one product lesson at a time.</p>
+              <p className="about-photo-note"><span>2023 → now</span> From an internship to product engineering.</p>
             </div>
           </div>
         </div>
@@ -44,8 +44,8 @@ export default function About() {
       <section className="career-section">
         <div className="wrap">
           <div className="section-head">
-            <p className="eyebrow">Career journey</p>
-            <h2>Learning to own more of the product at every step.</h2>
+            <p className="eyebrow">Experience</p>
+            <h2>Career experience</h2>
             <p className="lede">Recent product engagements through Upwork. <a href="https://www.upwork.com/freelancers/~0162ee796651f12a34" target="_blank" rel="noreferrer">View my Upwork profile ↗</a></p>
           </div>
           <div className="career-timeline">
@@ -64,8 +64,8 @@ export default function About() {
       </section>
       <section className="cred about-cred">
         <div className="wrap">
-          <p className="eyebrow">A little context</p>
-          <h2>Work grounded in real product constraints.</h2>
+          <p className="eyebrow">How I work</p>
+          <h2>Product and engineering work</h2>
           <div className="cred-grid">
             <div className="cred-item"><strong>Mobile and backend</strong><span>Systems designed across the app and the services it depends on.</span></div>
             <div className="cred-item"><strong>From idea to production</strong><span>Product decisions, implementation, launch, and follow-through.</span></div>
