@@ -868,12 +868,24 @@ h3 { font-weight: 650; }
 .about-photo-stage img { object-position: 52% 45%; }
 .about-photo-note { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 14px; padding-top: 0; color: var(--muted); font-size: 13px; }
 .about-photo-note span { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .08em; white-space: nowrap; }
+.about-origin-story { padding: clamp(56px, 7vw, 88px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.about-origin-grid { display: grid; grid-template-columns: minmax(220px, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 7vw, 88px); align-items: start; }
+.about-origin-grid h2 { max-width: 15ch; margin: 0; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; }
+.about-origin-copy { max-width: 46rem; color: var(--muted); font-size: 16px; line-height: 1.8; }
+.about-origin-copy p + p { margin-top: 16px; }
+.about-education { display: flex; flex-direction: column; gap: 3px; margin-top: 26px !important; padding-top: 18px; border-top: 1px solid var(--line); }
+.about-education strong { color: var(--text); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.about-education span { color: var(--text); }
+.career-person { margin-top: 8px; color: var(--faint); font-size: 13px !important; }
+.career-person a { margin-left: 4px; }
 @media (max-width: 1024px) {
   .about-intro { grid-template-columns: 1fr; gap: 36px; }
 }
 @media (max-width: 760px) {
   .about-page { padding: 42px 0 64px; }
   .about-intro { grid-template-columns: 1fr; gap: 34px; }
+  .about-origin-grid { grid-template-columns: 1fr; gap: 20px; }
+  .about-origin-copy { font-size: 15px; }
   .about-intro-copy h1 { max-width: 13ch; font-size: clamp(40px, 11vw, 58px); }
   .about-intro-footer { margin-top: 24px; }
   .about-photo-story { grid-template-columns: 1fr; gap: 18px; }
