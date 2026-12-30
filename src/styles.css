@@ -1925,6 +1925,24 @@ h3 { font-size: clamp(20px, 2.2vw, 27px); line-height: 1.3; }
   padding: 0;
   border: 0;
 }
+.case-story-section ol {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 28px;
+  list-style: decimal-leading-zero;
+}
+.case-story-section ol li {
+  padding-left: 4px;
+}
+.case-story-section ol li::before {
+  display: none;
+}
+.case-story-section ol li::marker {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
 @media (max-width: 640px) {
   .home-hero h1,
   .about-intro-copy h1,
@@ -1940,4 +1958,5 @@ h3 { font-size: clamp(20px, 2.2vw, 27px); line-height: 1.3; }
   .about-cred h2 {
     font-size: 27px;
   }
+  .case-story-section ol { gap: 10px; }
 }

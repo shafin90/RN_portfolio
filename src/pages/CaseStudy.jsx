@@ -35,6 +35,12 @@ function linkAction(label) {
   return "Open product link";
 }
 
+function parseNumberedPoint(value) {
+  const text = String(value ?? "");
+  const match = text.match(/^\s*(\d+)[.)]\s+(.*)$/s);
+  return match ? { number: Number(match[1]), text: match[2] } : { number: null, text };
+}
+
 export default function CaseStudy() {
   const { slug } = useParams();
   const item = cases.find((entry) => entry.slug === slug);
@@ -89,17 +95,24 @@ export default function CaseStudy() {
 
         {item.storySections?.length ? (
           <div className="case-story-sections">
-            {item.storySections.map((section) => (
-              <section className="case-story-section" key={section.title}>
-                <h2>{section.title}</h2>
-                {section.intro && <p className="case-story-section-intro"><RichText text={section.intro} /></p>}
-                <ul>
-                  {section.bullets.map((bullet, index) => (
-                    <li key={index}><RichText text={bullet} /></li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+            {item.storySections.map((section) => {
+              const points = section.bullets.map(parseNumberedPoint);
+              const numbered = points.some((point) => point.number !== null);
+              const List = numbered ? "ol" : "ul";
+              return (
+                <section className="case-story-section" key={section.title}>
+                  <h2>{section.title}</h2>
+                  {section.intro && <p className="case-story-section-intro"><RichText text={section.intro} /></p>}
+                  <List>
+                    {points.map((point, index) => (
+                      <li key={index} value={numbered ? point.number ?? undefined : undefined}>
+                        <RichText text={point.text} />
+                      </li>
+                    ))}
+                  </List>
+                </section>
+              );
+            })}
           </div>
         ) : (
           <div className="case-story-prose">
