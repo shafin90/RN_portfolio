@@ -61,7 +61,12 @@ export default function About() {
           <div className="section-head">
             <p className="eyebrow">Experience</p>
             <h2>Career experience</h2>
-            <p className="lede">From my first internship to contract and remote roles. <a href="https://www.upwork.com/freelancers/~0162ee796651f12a34" target="_blank" rel="noreferrer">View my Upwork profile ↗</a></p>
+            <p className="lede">From my first internship to contract and remote roles.</p>
+            <a className="about-upwork-link" href="https://www.upwork.com/freelancers/~0162ee796651f12a34" target="_blank" rel="noreferrer" aria-label="View my Top Rated Upwork profile">
+              <span className="about-upwork-brand">UPWORK</span>
+              <span className="about-upwork-copy"><strong>Top Rated</strong><small>View my freelancer profile</small></span>
+              <span className="about-upwork-arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
           <div className="career-timeline">
             {career.map((item) => (
