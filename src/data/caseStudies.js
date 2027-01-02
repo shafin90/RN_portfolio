@@ -47,7 +47,7 @@ const caseStudies = [
         title: "Protect the payment and the passenger promise",
         intro: "The payment flow has to support the methods people use locally without making JetExpress responsible for handling their payment credentials.",
         bullets: [
-          "I connected Stripe, PayDunya, and CinetPay behind a small common interface. One provider would be cheaper to integrate and support, but would leave some customers without a useful way to pay. Supporting three providers adds separate callback, refund, and testing work; it lets operators offer international cards and regional mobile-money options from the same product.",
+          "The live product uses CinetPay for payment. Keeping one provider in the production path avoids the integration, support, and reconciliation cost of operating several gateways before the business needs them. It also means payment availability depends on CinetPay, so a provider outage or a change in its service is a real product risk to monitor.",
           "Payment happens on the provider’s hosted checkout page, so JetExpress does not collect card or mobile-money credentials. That reduces sensitive-data handling and PCI exposure. The trade-off is a redirect out of the app, which can lose some customers before they return.",
           "A browser return or webhook alone does not decide that a payment succeeded. The backend checks the provider, status, and amount against the booking, then records processed events so duplicate callbacks do not settle the same payment twice. Verification adds provider calls and deduplication storage, but protects the booking and ledger from retries, stale callbacks, and amount mismatches.",
           "If a charge succeeds but the booking cannot be completed, JetExpress attempts a refund and retries a failed refund up to five times. This avoids relying on support staff to catch every mismatch, but exhausted retries must be visible to operations and followed up; automation does not make the provider refund guaranteed.",
@@ -148,7 +148,7 @@ const caseStudies = [
         cards: [
           { label: "API + domains", title: "Express 5 · tenant-aware modules", body: "Auth, company and role policy, trips, bookings, fleet, stations, shipments, tickets, support, notifications, and reporting." },
           { label: "State + async work", title: "MongoDB · Redis · RabbitMQ", body: "MongoDB stores operational records; Redis supports short-lived and live state; RabbitMQ consumers handle booking, ticket, and notification work." },
-          { label: "External edges", title: "CinetPay · PayDunya · Firebase · Resend", body: "Payment status, push delivery, email, and uploaded files cross explicit provider boundaries." },
+          { label: "External edges", title: "CinetPay · Firebase · Resend", body: "Live payments, push delivery, email, and uploaded files cross explicit provider boundaries." },
         ], layout: ["paragraphs", "cards"]
       },
       {
