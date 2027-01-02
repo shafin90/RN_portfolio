@@ -68,6 +68,7 @@ export default function CaseStudy() {
     ...(decisions?.decisions || []).map((decision) => [decision.decision, decision.impact].filter(Boolean).join(" ")),
     ...(results?.paragraphs || []),
   ].filter(Boolean);
+  let decisionNumber = 0;
 
   return (
     <article className="case-study case-story">
@@ -94,8 +95,57 @@ export default function CaseStudy() {
         )}
 
         {item.storySections?.length ? (
-          <div className="case-story-sections">
-            {item.storySections.map((section) => {
+          <div className={`case-story-sections ${item.storySections.some((section) => section.decisions?.length) ? "has-decision-cards" : ""}`}>
+            {item.storySections.map((section, sectionIndex) => {
+              if (section.decisions?.length) {
+                return (
+                  <section className="case-story-section case-decision-section" key={section.title}>
+                    <div className="case-decision-section-head">
+                      <span className="case-decision-section-number">{String(sectionIndex + 1).padStart(2, "0")}</span>
+                      <div>
+                        <h2>{section.title}</h2>
+                        {section.intro && <p className="case-story-section-intro"><RichText text={section.intro} /></p>}
+                      </div>
+                    </div>
+                    <div className="case-decision-grid">
+                      {section.decisions.map((decision) => {
+                        decisionNumber += 1;
+                        return (
+                          <article className="case-decision-card" key={decision.title}>
+                            <div className="case-decision-card-kicker">
+                              <span>Decision {String(decisionNumber).padStart(2, "0")}</span>
+                              <span>System design</span>
+                            </div>
+                            <h3>{decision.title}</h3>
+                            <dl className="case-decision-fields">
+                              <div className="case-decision-field case-decision-problem">
+                                <dt>Business problem</dt>
+                                <dd><RichText text={decision.problem} /></dd>
+                              </div>
+                              <div className="case-decision-field case-decision-call">
+                                <dt>My decision</dt>
+                                <dd><RichText text={decision.decision} /></dd>
+                              </div>
+                              <div className="case-decision-field">
+                                <dt>Trade-off</dt>
+                                <dd><RichText text={decision.tradeoff} /></dd>
+                              </div>
+                              <div className="case-decision-field">
+                                <dt>Business impact</dt>
+                                <dd><RichText text={decision.impact} /></dd>
+                              </div>
+                              <div className="case-decision-field case-decision-security">
+                                <dt>Security boundary</dt>
+                                <dd><RichText text={decision.security} /></dd>
+                              </div>
+                            </dl>
+                          </article>
+                        );
+                      })}
+                    </div>
+                  </section>
+                );
+              }
               const points = section.bullets.map(parseNumberedPoint);
               const numbered = points.some((point) => point.number !== null);
               const List = numbered ? "ol" : "ul";
@@ -118,6 +168,13 @@ export default function CaseStudy() {
           <div className="case-story-prose">
             {story.map((paragraph, index) => <p key={index}><RichText text={paragraph} /></p>)}
           </div>
+        )}
+
+        {item.storyClosing && (
+          <aside className="case-story-closing">
+            <p className="eyebrow">What the architecture protects</p>
+            <p>{item.storyClosing}</p>
+          </aside>
         )}
 
         <p className="case-story-back"><Link to="/products">← All work</Link></p>
